@@ -1,0 +1,11 @@
+{
+  "name": "campus-hub-v2",
+  "version": "2.0.0",
+  "description": "CampusHub — единое веб-приложение (Задания 1, 2, 3, 4, 5 и 27)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Бойко Иван (ИС-24)",
+  "license": "MIT"
+}

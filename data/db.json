@@ -1,0 +1,93 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Курс «Frontend-разработка на JavaScript ES6+»",
+      "price": 14500,
+      "quantity": 8,
+      "category": "Курсы"
+    },
+    {
+      "id": 2,
+      "name": "Учебник «Алгоритмы и структуры данных»",
+      "price": 2400,
+      "quantity": 15,
+      "category": "Литература"
+    },
+    {
+      "id": 3,
+      "name": "Графический планшет Wacom для дизайна",
+      "price": 7900,
+      "quantity": 5,
+      "category": "Оборудование"
+    },
+    {
+      "id": 4,
+      "name": "Подписка на облачную IDE и AI-ассистент (1 год)",
+      "price": 4200,
+      "quantity": 20,
+      "category": "Подписки"
+    },
+    {
+      "id": 5,
+      "name": "Интенсив «ООП, паттерны и архитектура ПО»",
+      "price": 9800,
+      "quantity": 6,
+      "category": "Курсы"
+    }
+  ],
+  "students": [
+    {
+      "id": 101,
+      "name": "Бойко Иван Александрович",
+      "group": "ИС-24",
+      "grades": [
+        5,
+        5,
+        4,
+        5
+      ],
+      "isHonors": true,
+      "scholarshipBonus": 4000
+    },
+    {
+      "id": 102,
+      "name": "Смирнова Анна Дмитриевна",
+      "group": "ИС-24",
+      "grades": [
+        4,
+        4,
+        5,
+        4
+      ],
+      "isHonors": false,
+      "scholarshipBonus": 0
+    },
+    {
+      "id": 103,
+      "name": "Кузнецов Максим Олегович",
+      "group": "ИС-24",
+      "grades": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "isHonors": true,
+      "scholarshipBonus": 4500
+    },
+    {
+      "id": 104,
+      "name": "Волкова Елена Сергеевна",
+      "group": "ПИ-23",
+      "grades": [
+        3,
+        4,
+        4,
+        3
+      ],
+      "isHonors": false,
+      "scholarshipBonus": 0
+    }
+  ]
+}

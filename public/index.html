@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusHub — Единая образовательная платформа (Задания 1–5 и 27)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">CH</div>
+        <div>
+          <h1>CampusHub</h1>
+          <p>Образовательный маркетплейс, учёт студентов и учебные сервисы</p>
+        </div>
+      </div>
+      <div class="async-controls">
+        <span id="statusBadge" class="status-badge status-loading">Подключение...</span>
+        <button type="button" id="reloadBtn" class="btn btn-secondary">Обновить (Async)</button>
+        <button type="button" id="simulateErrorBtn" class="btn btn-danger-outline">Тест ошибки сети</button>
+      </div>
+    </header>
+
+    <div id="errorBanner" class="error-banner hidden" role="alert">
+      <span id="errorText"></span>
+      <button type="button" id="closeErrorBtn" class="btn-icon" aria-label="Закрыть">✕</button>
+    </div>
+
+    <nav class="tabs" aria-label="Разделы приложения">
+      <button type="button" class="tab-btn active" data-tab="marketplace">Маркетплейс (Задания 1 и 27)</button>
+      <button type="button" class="tab-btn" data-tab="students">Студенты (Задания 2 и 27)</button>
+      <button type="button" class="tab-btn" data-tab="services">Учебные сервисы (Задания 3, 4 и 5)</button>
+      <button type="button" class="tab-btn" data-tab="analytics">Консоль ООП и проверок</button>
+    </nav>
+
+    <!-- ВКЛАДКА 1: МАРКЕТПЛЕЙС (Задание №1 + Задание №27) -->
+    <main id="tab-marketplace" class="tab-panel active">
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Позиций в каталоге (массив)</span>
+          <strong id="metricTotalItems" class="metric-value">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Общая стоимость склада (reduce)</span>
+          <strong id="metricTotalStockValue" class="metric-value">0 ₽</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Дороже 5 000 ₽ (filter)</span>
+          <strong id="metricExpensiveCount" class="metric-value">0</strong>
+        </div>
+      </section>
+
+      <section class="toolbar-card">
+        <div class="toolbar-group">
+          <input type="text" id="productSearchInput" class="input" placeholder="Поиск по названию или категории..." />
+          <input type="number" id="findByIdInput" class="input input-sm" placeholder="ID товара..." min="1" />
+          <button type="button" id="findByIdBtn" class="btn btn-secondary">Найти (find)</button>
+        </div>
+        <div class="toolbar-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="filterExpensiveCheck" />
+            <span>Только дороже 5 000 ₽ (filter)</span>
+          </label>
+          <button type="button" id="sortPriceBtn" class="btn btn-secondary">Сортировать по цене ↑ (sort)</button>
+        </div>
+      </section>
+
+      <div id="foundProductHighlight" class="highlight-box hidden"></div>
+
+      <div class="content-split">
+        <div class="card">
+          <h2>Каталог товаров и учебных курсов</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Название</th>
+                  <th>Категория</th>
+                  <th>Цена</th>
+                  <th>Кол-во</th>
+                  <th>Сумма</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="card form-card">
+          <h2>Добавить товар / курс</h2>
+          <form id="addProductForm" class="stack-form">
+            <label>
+              <span>Название</span>
+              <input type="text" id="prodName" class="input" required placeholder="Курс по TypeScript" />
+            </label>
+            <label>
+              <span>Категория</span>
+              <select id="prodCategory" class="input">
+                <option value="Курсы">Курсы</option>
+                <option value="Оборудование">Оборудование</option>
+                <option value="Литература">Литература</option>
+                <option value="Подписки">Подписки</option>
+              </select>
+            </label>
+            <label>
+              <span>Стоимость (₽)</span>
+              <input type="number" id="prodPrice" class="input" required min="1" step="1" placeholder="6500" />
+            </label>
+            <label>
+              <span>Количество</span>
+              <input type="number" id="prodQty" class="input" required min="1" step="1" placeholder="10" />
+            </label>
+            <button type="submit" class="btn btn-primary">Добавить в каталог</button>
+          </form>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ВКЛАДКА 2: СТУДЕНТЫ (Задание №2 + Задание №27) -->
+    <main id="tab-students" class="tab-panel">
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Всего студентов</span>
+          <strong id="metricTotalStudents" class="metric-value">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Отличники (ср. балл ≥ 4.5)</span>
+          <strong id="metricExcellentCount" class="metric-value">0</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Средний балл потока</span>
+          <strong id="metricGroupAvg" class="metric-value">0.00</strong>
+        </div>
+      </section>
+
+      <section class="toolbar-card">
+        <div class="toolbar-group">
+          <input type="text" id="studentSearchInput" class="input" placeholder="Поиск студента по ФИО, группе или ID..." />
+        </div>
+        <div class="toolbar-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="onlyExcellentCheck" />
+            <span>Только отличники (isExcellent)</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="content-split">
+        <div id="studentsGrid" class="students-grid"></div>
+
+        <aside class="card form-card">
+          <h2>Зачислить студента</h2>
+          <form id="addStudentForm" class="stack-form">
+            <label>
+              <span>Ф. И. О. студента</span>
+              <input type="text" id="studName" class="input" required placeholder="Иванов Алексей Сергеевич" />
+            </label>
+            <label>
+              <span>Учебная группа</span>
+              <input type="text" id="studGroup" class="input" required placeholder="ИС-24" />
+            </label>
+            <label>
+              <span>Начальные оценки (через запятую, 2–5)</span>
+              <input type="text" id="studGrades" class="input" placeholder="5, 4, 5" />
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="studIsHonors" />
+              <span>Повышенная стипендия (HonorsStudent)</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Добавить студента</button>
+          </form>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ВКЛАДКА 3: УЧЕБНЫЕ СЕРВИСЫ (Задания №3, №4 и №5) -->
+    <main id="tab-services" class="tab-panel">
+      <div class="services-grid">
+        <!-- ЗАДАНИЕ №3: Студенческий кошелёк (BankAccount) -->
+        <section class="card">
+          <div class="card-tag">Задание №3 • Класс BankAccount</div>
+          <h2>Студенческий кошелёк и оплата курсов</h2>
+          <p class="muted">
+            Инкапсуляция приватного баланса (<code>#balance</code>), пополнение счёта, списание средств с проверкой остатка и история транзакций.
+          </p>
+
+          <div class="wallet-summary">
+            <div>
+              <span class="metric-label">Владелец счёта (Student)</span>
+              <strong id="walletOwnerName">—</strong>
+            </div>
+            <div>
+              <span class="metric-label">Текущий баланс (getBalance)</span>
+              <strong id="walletBalanceValue" class="wallet-balance">0 ₽</strong>
+            </div>
+          </div>
+
+          <div class="stack-form" style="margin-top: 14px;">
+            <label>
+              <span>Выберите студента-владельца</span>
+              <select id="walletStudentSelect" class="input"></select>
+            </label>
+
+            <div class="inline-action">
+              <input type="number" id="depositAmountInput" class="input" min="1" step="100" placeholder="Сумма пополнения (₽)" value="5000" />
+              <button type="button" id="depositBtn" class="btn btn-primary">Пополнить (deposit)</button>
+            </div>
+
+            <div class="inline-action">
+              <select id="buyCourseSelect" class="input"></select>
+              <button type="button" id="withdrawCourseBtn" class="btn btn-secondary">Оплатить курс (withdraw)</button>
+            </div>
+
+            <div class="inline-action">
+              <input type="number" id="withdrawCustomInput" class="input" min="1" step="100" placeholder="Произвольное списание (₽)" />
+              <button type="button" id="withdrawCustomBtn" class="btn btn-danger-outline">Списать (withdraw)</button>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">История операций по счёту</h3>
+          <ul id="walletHistoryList" class="history-list"></ul>
+        </section>
+
+        <!-- ЗАДАНИЕ №4: Иерархия персонажей учебной ролевой симуляции -->
+        <section class="card">
+          <div class="card-tag">Задание №4 • Наследование (Character → Warrior / Mage / Archer)</div>
+          <h2>Учебный турнирный полигон (ООП-иерархия)</h2>
+          <p class="muted">
+            Базовый класс <code>Character</code> и классы-наследники <code>Warrior</code>, <code>Mage</code>, <code>Archer</code> с переопределением методов атаки и защиты.
+          </p>
+
+          <div id="arenaFightersGrid" class="fighters-grid"></div>
+
+          <div class="arena-controls">
+            <select id="attackerSelect" class="input input-compact" aria-label="Атакующий"></select>
+            <span class="vs-label">→ атакует →</span>
+            <select id="defenderSelect" class="input input-compact" aria-label="Защищающийся"></select>
+            <button type="button" id="arenaAttackBtn" class="btn btn-primary">Нанести удар</button>
+            <button type="button" id="arenaHealBtn" class="btn btn-secondary">Восстановить силы</button>
+          </div>
+
+          <h3 class="sub-heading">Лог сражения и полиморфизма</h3>
+          <pre id="arenaLogOutput" class="code-console compact-console"></pre>
+        </section>
+
+        <!-- ЗАДАНИЕ №5: Расписание и дедлайны (Promise + async/await) -->
+        <section class="card full-span-card">
+          <div class="card-tag">Задание №5 • Получение данных из API (fetch, async/await, JSON, try/catch)</div>
+          <h2>Получение учебных материалов и новостей из внешнего API</h2>
+          <p class="muted">
+            Асинхронный запрос к REST API (<code>fetch</code> + <code>async / await</code>) с парсингом JSON, отображением полученных записей на странице и обработкой сетевых ошибок.
+          </p>
+
+          <div class="toolbar-group" style="margin-bottom: 14px;">
+            <button type="button" id="runAsyncPipelineBtn" class="btn btn-primary">Загрузить данные из API (async/await)</button>
+            <button type="button" id="runAsyncErrorBtn" class="btn btn-danger-outline">Тест ошибки запроса (404 / сбой)</button>
+            <span id="asyncStageBadge" class="status-badge status-ready">API готов</span>
+          </div>
+
+          <div id="scheduleCardsContainer" class="schedule-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ВКЛАДКА 4: АНАЛИТИКА И ДЕМО МЕТОДОВ -->
+    <main id="tab-analytics" class="tab-panel">
+      <div class="analytics-grid">
+        <div class="card">
+          <h2>Список названий товаров (map)</h2>
+          <p class="muted">Результат работы стрелочной функции с <code>Array.prototype.map()</code> из Задания №1:</p>
+          <ul id="mappedNamesList" class="pill-list"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Сводный отчёт выполнения Заданий №1, №2, №3, №4, №5 и №27</h2>
+          <p class="muted">Автоматическая верификация всех классов, методов и стрелочных функций:</p>
+          <pre id="demoLogOutput" class="code-console"></pre>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
